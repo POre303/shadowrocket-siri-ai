@@ -1,0 +1,45 @@
+# ============================================================
+# siriai — Siri / iCloud 隐私中继 规则集（Shadowrocket）
+#
+# 由 sing-box 语法改写为 Shadowrocket（Surge）语法：
+#   domain:example.com  ->  DOMAIN-SUFFIX,example.com  （匹配该域名及所有子域名）
+#   full:example.com    ->  DOMAIN,example.com         （仅精确匹配该域名）
+#   siri                ->  DOMAIN-KEYWORD,siri        （关键词匹配）
+#
+# 配合黑名单模式使用：只有命中本规则集的域名才会走代理。
+# 仓库：https://github.com/POre303/shadowrocket-siri-ai
+# ============================================================
+
+# ---------- 后缀匹配（sing-box: domain:） ----------
+DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,apps.mastic.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,apple-relay.tasty-edge.com
+DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
+DOMAIN-SUFFIX,cp4.cloudflare.com
+DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,gateway.icloud.com
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
+DOMAIN-SUFFIX,apps.mzstatic.com
+
+# ---------- 精确匹配（sing-box: full:） ----------
+DOMAIN,guzzoni.apple.com
+DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-t.apple-dns.net
+DOMAIN,wps.apple.com
+DOMAIN,mask.apple-dns.net
+
+# ---------- 关键词匹配（原始规则: siri） ----------
+# 注意：关键词匹配范围较广，任何域名中包含 "siri" 的请求都会走代理
+#（例如 siriusxm.com）。如只想代理 Apple 相关域名，可删除下面这一行。
+DOMAIN-KEYWORD,siri
+
+# ---------- 备注 ----------
+# 原始列表中的 apps.mastic.com 疑似是 apps.mzstatic.com 的笔误；
+# 为保持原样未改动，同时列表末尾已包含正确的 DOMAIN-SUFFIX,apps.mzstatic.com。
